@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-28
-// Last edit  : 2026-10-13
+// Last edit  : 2026-10-31
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #ifndef CONTROLLER_H
@@ -35,6 +35,9 @@ public:
 	 */
 	bool open_database(QWidget* parent);
 	void import_from_json_to_db(QWidget* parent);
+	//
+	QList<EnumItem> select_enum_item(QObject* parent, EnumItemTable table);
+	//
 	QSqlQueryModel* select(QObject* parent);
 	QSqlQueryModel* select_by_entity(QObject* parent);
 	QSqlQueryModel* select_entities(QObject* parent);

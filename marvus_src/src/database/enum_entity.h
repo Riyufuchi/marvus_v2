@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-10-04
-// Last edit  : 2026-10-04
+// Last edit  : 2026-10-31
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #ifndef CATEGORY_H
@@ -11,6 +11,12 @@
 
 namespace marvus
 {
+
+struct EnumItem
+{
+	int id;
+	QString name;
+};
 
 class EnumEntity
 {

@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-15
-// Last edit  : 2026-10-13
+// Last edit  : 2026-10-31
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #include "main_window.h"
@@ -121,5 +121,16 @@ void MainWindow::on_actionBy_category_triggered()
 void MainWindow::on_actionBy_Entity_triggered()
 {
 	select_model(TabView::CURRENT_MONTH_BY_ENTITY);
+}
+
+
+void MainWindow::on_actionAdd_triggered()
+{
+	if (controller.open_database(this))
+		return;
+	auto a = new MoneyFlowDialog(this);
+	a->fill_entity_combobox(controller.select_enum_item(this, marvus::EnumItemTable::ENTITY));
+	a->fill_category_combobox(controller.select_enum_item(this, marvus::EnumItemTable::CATEGORY));
+	a->exec();
 }
 

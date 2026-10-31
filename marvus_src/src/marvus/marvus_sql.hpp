@@ -57,8 +57,18 @@ constexpr auto select_all_entities = R"(
 SELECT * FROM ENTITIES
 )";
 
+constexpr auto select_all_entities_ordered = R"(
+SELECT * FROM ENTITIES
+ORDER BY entity_name
+)";
+
 constexpr auto select_all_categories = R"(
 SELECT * FROM CATEGORIES
+)";
+
+constexpr auto select_all_categories_ordered = R"(
+SELECT * FROM CATEGORIES
+ORDER BY category_name
 )";
 
 constexpr auto select_current_month_expenses = R"(

@@ -8,6 +8,8 @@
 #define MAIN_WINDOW_H
 
 #include <QMainWindow>
+//Qt custom
+#include "src/dialogs/money_flow_dialog.h"
 // STD
 #include <unordered_map>
 #include <memory>
@@ -57,6 +59,8 @@ private slots:
 	void on_actionBy_category_triggered();
 
 	void on_actionBy_Entity_triggered();
+
+	void on_actionAdd_triggered();
 
 private:
 	Ui::MainWindow *ui;

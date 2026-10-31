@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-28
-// Last edit  : 2026-10-13
+// Last edit  : 2026-10-31
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #include "controller.h"
@@ -44,6 +44,11 @@ void marvus::Controller::import_from_json_to_db(QWidget* parent)
 	{
 		QMessageBox::critical(nullptr, "Chyba databáze", db_connection.get_last_error());
 	}*/
+}
+
+QList<marvus::EnumItem> marvus::Controller::select_enum_item(QObject* parent, EnumItemTable table)
+{
+	return db_connection.get_enem_items(parent, table);
 }
 
 QSqlQueryModel* marvus::Controller::select(QObject* parent)

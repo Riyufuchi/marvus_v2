@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-28
-// Last edit  : 2026-10-13
+// Last edit  : 2026-10-31
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #include "database.h"
@@ -110,6 +110,34 @@ QSqlQueryModel* marvus::Database::select(QObject* parent, const QString& select_
 	}
 
 	return model;
+}
+
+QList<marvus::EnumItem> marvus::Database::get_enem_items(QObject* parent, EnumItemTable table)
+{
+	QList<EnumItem> items;
+	QSqlQuery query;
+
+	switch(table)
+	{
+	case marvus::EnumItemTable::ENTITY: query.prepare(marvus_sql::select_all_entities_ordered); break;
+	case marvus::EnumItemTable::CATEGORY: query.prepare(marvus_sql::select_all_categories_ordered); break;
+	}
+
+	if (!query.exec())
+	{
+		m_last_error = query.lastError().text();
+		return items;
+	}
+
+	while (query.next())
+	{
+		items.append({
+			query.value(0).toInt(),
+			query.value(1).toString()
+		});
+	}
+
+	return items;
 }
 
 QSqlQueryModel* marvus::Database::get_current_month_expenses(QObject* parent)

@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-28
-// Last edit  : 2026-10-13
+// Last edit  : 2026-10-31
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #ifndef DATABASE_H
@@ -20,6 +20,12 @@
 namespace marvus
 {
 
+enum class EnumItemTable
+{
+	ENTITY,
+	CATEGORY
+};
+
 class Database
 {
 private:
@@ -35,6 +41,7 @@ public:
 	int insert_entity(const EnumEntity& entity);
 	int insert_money_flow(const MoneyFlow& money_flow);
 	//
+	QList<EnumItem> get_enem_items(QObject* parent, EnumItemTable table);
 	//TODO: Turn into enum based selection
 	QSqlQueryModel* get_current_month_expenses(QObject* parent);
 	QSqlQueryModel* get_current_month_expenses_by_entity(QObject* parent);
