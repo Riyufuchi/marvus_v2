@@ -71,6 +71,19 @@ SELECT * FROM CATEGORIES
 ORDER BY category_name
 )";
 
+constexpr auto select_current_month_expenses_10 = R"(
+SELECT
+CATEGORIES.category_name AS "Kategorie",
+SUM(MONEY_FLOWS.amount) / 100.00 AS "Celkem"
+FROM MONEY_FLOWS
+JOIN CATEGORIES
+	ON MONEY_FLOWS.category_id = CATEGORIES.category_id
+WHERE MONEY_FLOWS.date >= date('2026-10-01')
+AND MONEY_FLOWS.date < date('2026-10-01', '+1 month')
+GROUP BY CATEGORIES.category_id
+ORDER BY "Kategorie"
+)";
+
 constexpr auto select_current_month_expenses = R"(
 SELECT
 CATEGORIES.category_name AS "Kategorie",

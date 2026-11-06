@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-28
-// Last edit  : 2026-10-31
+// Last edit  : 2026-11-06
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #include "controller.h"
@@ -48,7 +48,12 @@ void marvus::Controller::import_from_json_to_db(QWidget* parent)
 
 QList<marvus::EnumItem> marvus::Controller::select_enum_item(QObject* parent, EnumItemTable table)
 {
-	return db_connection.get_enem_items(parent, table);
+	return db_connection.get_enum_items(parent, table);
+}
+
+QSqlQueryModel* marvus::Controller::select_month(QObject* parent, GroupMonthBy groupMonthBy, int month_num)
+{
+	return db_connection.get_month_expenses(parent, groupMonthBy, month_num);
 }
 
 QSqlQueryModel* marvus::Controller::select(QObject* parent)

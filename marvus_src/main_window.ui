@@ -112,7 +112,14 @@
      <addaction name="actionBy_Entity"/>
      <addaction name="actionBy_entity_category"/>
     </widget>
+    <widget class="QMenu" name="menuMonth">
+     <property name="title">
+      <string>Month</string>
+     </property>
+     <addaction name="actionBy_Category"/>
+    </widget>
     <addaction name="menuCurrent_month_by_category"/>
+    <addaction name="menuMonth"/>
     <addaction name="actionAll_logs"/>
     <addaction name="actionYear_overview"/>
     <addaction name="actionYear_summary"/>
@@ -201,17 +208,22 @@
   </action>
   <action name="actionBy_Entity">
    <property name="text">
-    <string>By Entity</string>
+    <string>By entity</string>
    </property>
   </action>
   <action name="actionBy_entity_category">
    <property name="text">
-    <string>By entity &amp; category</string>
+    <string>By entity and category</string>
    </property>
   </action>
   <action name="actionYear_summary">
    <property name="text">
     <string>Year summary</string>
+   </property>
+  </action>
+  <action name="actionBy_Category">
+   <property name="text">
+    <string>By category</string>
    </property>
   </action>
  </widget>

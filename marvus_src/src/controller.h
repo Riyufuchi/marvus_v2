@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-28
-// Last edit  : 2026-10-31
+// Last edit  : 2026-11-06
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #ifndef CONTROLLER_H
@@ -38,6 +38,7 @@ public:
 	//
 	QList<EnumItem> select_enum_item(QObject* parent, EnumItemTable table);
 	//
+	QSqlQueryModel* select_month(QObject* parent, GroupMonthBy groupMonthBy, int month_num);
 	QSqlQueryModel* select(QObject* parent);
 	QSqlQueryModel* select_by_entity(QObject* parent);
 	QSqlQueryModel* select_entities(QObject* parent);

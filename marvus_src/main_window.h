@@ -28,6 +28,7 @@ class MainWindow : public QMainWindow
 private:
 	enum class TabView
 	{
+		MONTH,
 		CURRENT_MONTH,
 		CURRENT_MONTH_BY_ENTITY,
 		ALL_LOGS,
@@ -61,6 +62,8 @@ private slots:
 	void on_actionBy_Entity_triggered();
 
 	void on_actionAdd_triggered();
+
+	void on_actionBy_Category_triggered();
 
 private:
 	Ui::MainWindow *ui;

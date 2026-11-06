@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-15
-// Last edit  : 2026-10-31
+// Last edit  : 2026-11-06
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #include "main_window.h"
@@ -45,7 +45,16 @@ void MainWindow::on_actionImport_triggered()
 		}
 	}
 
-	for (const auto& mf : marvus::money_flow())
+	for (const auto& mf : marvus::money_flow_october())
+	{
+		if (!controller.expose_db().insert_money_flow(mf))
+		{
+			QMessageBox::critical(this, mf.get_date(), controller.expose_db().get_last_error());
+			break;
+		}
+	}
+
+	for (const auto& mf : marvus::money_flow_november())
 	{
 		if (!controller.expose_db().insert_money_flow(mf))
 		{
@@ -71,6 +80,7 @@ void  MainWindow::init_models()
 	ui->category_view->setModel(category_model);
 	ui->category_view->setEditTriggers(QAbstractItemView::NoEditTriggers);
 
+	model_map[TabView::MONTH] = std::unique_ptr<QSqlQueryModel>(controller.select_month(this, marvus::GroupMonthBy::CATEGORY, 10));
 	model_map[TabView::CURRENT_MONTH] = std::unique_ptr<QSqlQueryModel>(controller.select(this));
 	model_map[TabView::ALL_LOGS] = std::unique_ptr<QSqlQueryModel>(controller.select_money_flows(this));
 	model_map[TabView::YEAR_OVERVIEW] = std::unique_ptr<QSqlQueryModel>(controller.select_year_overview(this));
@@ -132,5 +142,11 @@ void MainWindow::on_actionAdd_triggered()
 	a->fill_entity_combobox(controller.select_enum_item(this, marvus::EnumItemTable::ENTITY));
 	a->fill_category_combobox(controller.select_enum_item(this, marvus::EnumItemTable::CATEGORY));
 	a->exec();
+}
+
+
+void MainWindow::on_actionBy_Category_triggered()
+{
+	select_model(TabView::MONTH);
 }
 

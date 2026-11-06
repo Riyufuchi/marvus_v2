@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-28
-// Last edit  : 2026-10-31
+// Last edit  : 2026-11-06
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #include "database.h"
@@ -112,7 +112,7 @@ QSqlQueryModel* marvus::Database::select(QObject* parent, const QString& select_
 	return model;
 }
 
-QList<marvus::EnumItem> marvus::Database::get_enem_items(QObject* parent, EnumItemTable table)
+QList<marvus::EnumItem> marvus::Database::get_enum_items(QObject* parent, EnumItemTable table)
 {
 	QList<EnumItem> items;
 	QSqlQuery query;
@@ -138,6 +138,11 @@ QList<marvus::EnumItem> marvus::Database::get_enem_items(QObject* parent, EnumIt
 	}
 
 	return items;
+}
+
+QSqlQueryModel* marvus::Database::get_month_expenses(QObject* parent, GroupMonthBy groupMonthBy, int month_number)
+{
+	return select(parent, marvus_sql::select_current_month_expenses_10);
 }
 
 QSqlQueryModel* marvus::Database::get_current_month_expenses(QObject* parent)
