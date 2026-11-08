@@ -81,10 +81,10 @@ void  MainWindow::init_models()
 	ui->category_view->setEditTriggers(QAbstractItemView::NoEditTriggers);
 
 	model_map[TabView::MONTH] = std::unique_ptr<QSqlQueryModel>(controller.select_month(this, marvus::GroupMonthBy::CATEGORY, 10));
-	model_map[TabView::CURRENT_MONTH] = std::unique_ptr<QSqlQueryModel>(controller.select(this));
+	model_map[TabView::CURRENT_MONTH] = std::unique_ptr<QSqlQueryModel>(controller.select(this, marvus::GroupMonthBy::CATEGORY));
 	model_map[TabView::ALL_LOGS] = std::unique_ptr<QSqlQueryModel>(controller.select_money_flows(this));
 	model_map[TabView::YEAR_OVERVIEW] = std::unique_ptr<QSqlQueryModel>(controller.select_year_overview(this));
-	model_map[TabView::CURRENT_MONTH_BY_ENTITY] = std::unique_ptr<QSqlQueryModel>(controller.select_by_entity(this));
+	model_map[TabView::CURRENT_MONTH_BY_ENTITY] = std::unique_ptr<QSqlQueryModel>(controller.select(this, marvus::GroupMonthBy::ENTITY));
 
 	ui->db_view->setModel(model_map.at(TabView::CURRENT_MONTH).get());
 	ui->db_view->setEditTriggers(QAbstractItemView::NoEditTriggers);

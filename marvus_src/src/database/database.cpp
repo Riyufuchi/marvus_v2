@@ -142,17 +142,20 @@ QList<marvus::EnumItem> marvus::Database::get_enum_items(QObject* parent, EnumIt
 
 QSqlQueryModel* marvus::Database::get_month_expenses(QObject* parent, GroupMonthBy groupMonthBy, int month_number)
 {
-	return select(parent, marvus_sql::select_current_month_expenses_10);
+	switch(groupMonthBy)
+	{
+	case marvus::GroupMonthBy::CATEGORY: return select(parent, marvus_sql::select_current_month_expenses_10); break;
+	case marvus::GroupMonthBy::ENTITY: return select(parent, marvus_sql::select_current_month_expenses_by_entity_10); break;
+	}
 }
 
-QSqlQueryModel* marvus::Database::get_current_month_expenses(QObject* parent)
+QSqlQueryModel* marvus::Database::get_current_month_expenses(QObject* parent, GroupMonthBy groupMonthBy)
 {
-	return select(parent, marvus_sql::select_current_month_expenses);
-}
-
-QSqlQueryModel* marvus::Database::get_current_month_expenses_by_entity(QObject* parent)
-{
-	return select(parent, marvus_sql::select_current_month_expenses_by_entity);
+	switch(groupMonthBy)
+	{
+	case marvus::GroupMonthBy::CATEGORY: return select(parent, marvus_sql::select_current_month_expenses); break;
+	case marvus::GroupMonthBy::ENTITY: return select(parent, marvus_sql::select_current_month_expenses_by_entity); break;
+	}
 }
 
 QSqlQueryModel* marvus::Database::get_entities(QObject* parent)

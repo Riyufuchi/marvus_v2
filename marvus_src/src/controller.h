@@ -39,8 +39,7 @@ public:
 	QList<EnumItem> select_enum_item(QObject* parent, EnumItemTable table);
 	//
 	QSqlQueryModel* select_month(QObject* parent, GroupMonthBy groupMonthBy, int month_num);
-	QSqlQueryModel* select(QObject* parent);
-	QSqlQueryModel* select_by_entity(QObject* parent);
+	QSqlQueryModel* select(QObject* parent, GroupMonthBy groupMonthBy);
 	QSqlQueryModel* select_entities(QObject* parent);
 	QSqlQueryModel* select_categories(QObject* parent);
 	QSqlQueryModel* select_money_flows(QObject* parent);

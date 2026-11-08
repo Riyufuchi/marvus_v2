@@ -56,14 +56,9 @@ QSqlQueryModel* marvus::Controller::select_month(QObject* parent, GroupMonthBy g
 	return db_connection.get_month_expenses(parent, groupMonthBy, month_num);
 }
 
-QSqlQueryModel* marvus::Controller::select(QObject* parent)
+QSqlQueryModel* marvus::Controller::select(QObject* parent, GroupMonthBy groupMonthBy)
 {
-	return db_connection.get_current_month_expenses(parent);
-}
-
-QSqlQueryModel* marvus::Controller::select_by_entity(QObject* parent)
-{
-	return db_connection.get_current_month_expenses_by_entity(parent);
+	return db_connection.get_current_month_expenses(parent, groupMonthBy);
 }
 
 QSqlQueryModel* marvus::Controller::select_entities(QObject* parent)

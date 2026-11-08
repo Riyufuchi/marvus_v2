@@ -84,6 +84,19 @@ GROUP BY CATEGORIES.category_id
 ORDER BY "Kategorie"
 )";
 
+constexpr auto select_current_month_expenses_by_entity_10 = R"(
+SELECT
+ENTITIES.entity_name AS "Entity",
+SUM(MONEY_FLOWS.amount) / 100.00 AS "Celkem"
+FROM MONEY_FLOWS
+JOIN ENTITIES
+	ON MONEY_FLOWS.entity_id = ENTITIES.entity_id
+WHERE MONEY_FLOWS.date >= date('2026-10-01')
+AND MONEY_FLOWS.date < date('2026-10-01', '+1 month')
+GROUP BY ENTITIES.entity_id
+ORDER BY "Entity"
+)";
+
 constexpr auto select_current_month_expenses = R"(
 SELECT
 CATEGORIES.category_name AS "Kategorie",
@@ -168,73 +181,48 @@ Totals AS (
 			ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
 		) AS total
 	FROM Results
+),
+Indicators AS (
+	SELECT month, 'Income' AS indicator, income AS value
+	FROM Totals
+
+	UNION ALL
+
+	SELECT month, 'Spendings', spendings
+	FROM Totals
+
+	UNION ALL
+
+	SELECT month, 'Outcome', outcome
+	FROM Totals
+
+	UNION ALL
+
+	SELECT month, 'Total', total
+	FROM Totals
 )
-SELECT 'Income' AS Indicator,
-	MAX(CASE WHEN month = 1 THEN income / 100.0 END) AS January,
-	MAX(CASE WHEN month = 2 THEN income / 100.0 END) AS February,
-	MAX(CASE WHEN month = 3 THEN income / 100.0 END) AS March,
-	MAX(CASE WHEN month = 4 THEN income / 100.0 END) AS April,
-	MAX(CASE WHEN month = 5 THEN income / 100.0 END) AS May,
-	MAX(CASE WHEN month = 6 THEN income / 100.0 END) AS June,
-	MAX(CASE WHEN month = 7 THEN income / 100.0 END) AS July,
-	MAX(CASE WHEN month = 8 THEN income / 100.0 END) AS August,
-	MAX(CASE WHEN month = 9 THEN income / 100.0 END) AS September,
-	MAX(CASE WHEN month = 10 THEN income / 100.0 END) AS October,
-	MAX(CASE WHEN month = 11 THEN income / 100.0 END) AS November,
-	MAX(CASE WHEN month = 12 THEN income / 100.0 END) AS December
-FROM Totals
-
-UNION ALL
-
-SELECT 'Spendings',
-	MAX(CASE WHEN month = 1 THEN spendings / 100.0 END),
-	MAX(CASE WHEN month = 2 THEN spendings / 100.0 END),
-	MAX(CASE WHEN month = 3 THEN spendings / 100.0 END),
-	MAX(CASE WHEN month = 4 THEN spendings / 100.0 END),
-	MAX(CASE WHEN month = 5 THEN spendings / 100.0 END),
-	MAX(CASE WHEN month = 6 THEN spendings / 100.0 END),
-	MAX(CASE WHEN month = 7 THEN spendings / 100.0 END),
-	MAX(CASE WHEN month = 8 THEN spendings / 100.0 END),
-	MAX(CASE WHEN month = 9 THEN spendings / 100.0 END),
-	MAX(CASE WHEN month = 10 THEN spendings / 100.0 END),
-	MAX(CASE WHEN month = 11 THEN spendings / 100.0 END),
-	MAX(CASE WHEN month = 12 THEN spendings / 100.0 END)
-FROM Totals
-
-UNION ALL
-
-SELECT 'Outcome',
-	MAX(CASE WHEN month = 1 THEN outcome / 100.0 END),
-	MAX(CASE WHEN month = 2 THEN outcome / 100.0 END),
-	MAX(CASE WHEN month = 3 THEN outcome / 100.0 END),
-	MAX(CASE WHEN month = 4 THEN outcome / 100.0 END),
-	MAX(CASE WHEN month = 5 THEN outcome / 100.0 END),
-	MAX(CASE WHEN month = 6 THEN outcome / 100.0 END),
-	MAX(CASE WHEN month = 7 THEN outcome / 100.0 END),
-	MAX(CASE WHEN month = 8 THEN outcome / 100.0 END),
-	MAX(CASE WHEN month = 9 THEN outcome / 100.0 END),
-	MAX(CASE WHEN month = 10 THEN outcome / 100.0 END),
-	MAX(CASE WHEN month = 11 THEN outcome / 100.0 END),
-	MAX(CASE WHEN month = 12 THEN outcome / 100.0 END)
-FROM Totals
-
-UNION ALL
-
-SELECT 'Total',
-	MAX(CASE WHEN month = 1 THEN total / 100.0 END),
-	MAX(CASE WHEN month = 2 THEN total / 100.0 END),
-	MAX(CASE WHEN month = 3 THEN total / 100.0 END),
-	MAX(CASE WHEN month = 4 THEN total / 100.0 END),
-	MAX(CASE WHEN month = 5 THEN total / 100.0 END),
-	MAX(CASE WHEN month = 6 THEN total / 100.0 END),
-	MAX(CASE WHEN month = 7 THEN total / 100.0 END),
-	MAX(CASE WHEN month = 8 THEN total / 100.0 END),
-	MAX(CASE WHEN month = 9 THEN total / 100.0 END),
-	MAX(CASE WHEN month = 10 THEN total / 100.0 END),
-	MAX(CASE WHEN month = 11 THEN total / 100.0 END),
-	MAX(CASE WHEN month = 12 THEN total / 100.0 END)
-FROM Totals;
-)";
+SELECT
+	indicator AS Indicator,
+	MAX(CASE WHEN month = 1 THEN printf('%,.2f', value / 100.0) END) AS January,
+	MAX(CASE WHEN month = 2 THEN printf('%,.2f', value / 100.0) END) AS February,
+	MAX(CASE WHEN month = 3 THEN printf('%,.2f', value / 100.0) END) AS March,
+	MAX(CASE WHEN month = 4 THEN printf('%,.2f', value / 100.0) END) AS April,
+	MAX(CASE WHEN month = 5 THEN printf('%,.2f', value / 100.0) END) AS May,
+	MAX(CASE WHEN month = 6 THEN printf('%,.2f', value / 100.0) END) AS June,
+	MAX(CASE WHEN month = 7 THEN printf('%,.2f', value / 100.0) END) AS July,
+	MAX(CASE WHEN month = 8 THEN printf('%,.2f', value / 100.0) END) AS August,
+	MAX(CASE WHEN month = 9 THEN printf('%,.2f', value / 100.0) END) AS September,
+	MAX(CASE WHEN month = 10 THEN printf('%,.2f', value / 100.0) END) AS October,
+	MAX(CASE WHEN month = 11 THEN printf('%,.2f', value / 100.0) END) AS November,
+	MAX(CASE WHEN month = 12 THEN printf('%,.2f', value / 100.0) END) AS December
+FROM Indicators
+GROUP BY indicator
+ORDER BY CASE indicator
+	WHEN 'Income' THEN 1
+	WHEN 'Spendings' THEN 2
+	WHEN 'Outcome' THEN 3
+	WHEN 'Total' THEN 4
+END;)";
 
 }
 

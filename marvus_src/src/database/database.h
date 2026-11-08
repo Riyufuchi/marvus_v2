@@ -49,10 +49,7 @@ public:
 	//
 	QList<EnumItem> get_enum_items(QObject* parent, EnumItemTable table);
 	QSqlQueryModel* get_month_expenses(QObject* parent, GroupMonthBy groupMonthBy, int month_number);
-	//TODO: Turn into enum based selection
-	QSqlQueryModel* get_current_month_expenses(QObject* parent);
-	QSqlQueryModel* get_current_month_expenses_by_entity(QObject* parent);
-	// END OF TODO
+	QSqlQueryModel* get_current_month_expenses(QObject* parent, GroupMonthBy groupMonthBy);
 	QSqlQueryModel* get_entities(QObject* parent);
 	QSqlQueryModel* get_categories(QObject* parent);
 	QSqlQueryModel* get_money_flows(QObject* parent);
