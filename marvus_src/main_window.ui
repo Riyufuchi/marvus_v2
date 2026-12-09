@@ -92,6 +92,7 @@
      <string>Tools</string>
     </property>
     <addaction name="actionEntity_manager"/>
+    <addaction name="actionRefresh"/>
    </widget>
    <widget class="QMenu" name="menuAboit">
     <property name="title">
@@ -224,6 +225,11 @@
   <action name="actionBy_Category">
    <property name="text">
     <string>By category</string>
+   </property>
+  </action>
+  <action name="actionRefresh">
+   <property name="text">
+    <string>Refresh</string>
    </property>
   </action>
  </widget>

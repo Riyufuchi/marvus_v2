@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-28
-// Last edit  : 2026-11-06
+// Last edit  : 2026-12-09
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #ifndef CONTROLLER_H
@@ -35,6 +35,7 @@ public:
 	 */
 	bool open_database(QWidget* parent);
 	void import_from_json_to_db(QWidget* parent);
+	void insert_money_flow(QWidget* parent, const MoneyFlow& mf);
 	//
 	QList<EnumItem> select_enum_item(QObject* parent, EnumItemTable table);
 	//

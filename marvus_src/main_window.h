@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-15
-// Last edit  : 2026-11-06
+// Last edit  : 2026-12-09
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #ifndef MAIN_WINDOW_H
@@ -65,7 +65,10 @@ private slots:
 
 	void on_actionBy_Category_triggered();
 
+	void on_actionRefresh_triggered();
+
 private:
 	Ui::MainWindow *ui;
+	void refresh_current_tab();
 };
 #endif // MAIN_WINDOW_H

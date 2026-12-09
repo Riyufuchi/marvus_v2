@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-28
-// Last edit  : 2026-11-06
+// Last edit  : 2026-12-09
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #include "controller.h"
@@ -44,6 +44,21 @@ void marvus::Controller::import_from_json_to_db(QWidget* parent)
 	{
 		QMessageBox::critical(nullptr, "Chyba databáze", db_connection.get_last_error());
 	}*/
+}
+
+void marvus::Controller::insert_money_flow(QWidget* parent, const MoneyFlow& mf)
+{
+	if (!db_connection.is_open())
+	{
+		QMessageBox::critical(parent, "Chyba databáze", db_connection.get_last_error());
+		return;
+	}
+	if (mf.get_value() == 0)
+		return;
+	if (mf.get_date().isEmpty())
+		return;
+	if (!db_connection.insert_money_flow(mf))
+		QMessageBox::warning(parent, "Chyba databáze", db_connection.get_last_error());
 }
 
 QList<marvus::EnumItem> marvus::Controller::select_enum_item(QObject* parent, EnumItemTable table)

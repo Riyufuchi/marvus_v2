@@ -78,8 +78,8 @@ SUM(MONEY_FLOWS.amount) / 100.00 AS "Celkem"
 FROM MONEY_FLOWS
 JOIN CATEGORIES
 	ON MONEY_FLOWS.category_id = CATEGORIES.category_id
-WHERE MONEY_FLOWS.date >= date('2026-10-01')
-AND MONEY_FLOWS.date < date('2026-10-01', '+1 month')
+WHERE MONEY_FLOWS.date >= date('2026-11-01')
+AND MONEY_FLOWS.date < date('2026-11-01', '+1 month')
 GROUP BY CATEGORIES.category_id
 ORDER BY "Kategorie"
 )";
@@ -91,8 +91,8 @@ SUM(MONEY_FLOWS.amount) / 100.00 AS "Celkem"
 FROM MONEY_FLOWS
 JOIN ENTITIES
 	ON MONEY_FLOWS.entity_id = ENTITIES.entity_id
-WHERE MONEY_FLOWS.date >= date('2026-10-01')
-AND MONEY_FLOWS.date < date('2026-10-01', '+1 month')
+WHERE MONEY_FLOWS.date >= date('2026-11-01')
+AND MONEY_FLOWS.date < date('2026-11-01', '+1 month')
 GROUP BY ENTITIES.entity_id
 ORDER BY "Entity"
 )";
@@ -100,7 +100,7 @@ ORDER BY "Entity"
 constexpr auto select_current_month_expenses = R"(
 SELECT
 CATEGORIES.category_name AS "Kategorie",
-SUM(MONEY_FLOWS.amount) / 100.00 AS "Celkem"
+printf('%,.2f', SUM(MONEY_FLOWS.amount) / 100.00) AS "Celkem"
 FROM MONEY_FLOWS
 JOIN CATEGORIES
 	ON MONEY_FLOWS.category_id = CATEGORIES.category_id

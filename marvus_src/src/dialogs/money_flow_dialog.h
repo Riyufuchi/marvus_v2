@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-10-20
-// Last edit  : 2026-10-31
+// Last edit  : 2026-12-09
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #ifndef MONEY_FLOW_DIALOG_H
@@ -10,6 +10,7 @@
 #include <QDialog>
 //
 #include "../database/enum_entity.h"
+#include "../database/money_flow.h"
 
 namespace Ui {
 class MoneyFlowDialog;
@@ -25,6 +26,10 @@ public:
 	//
 	void fill_entity_combobox(const QList<marvus::EnumItem>& data);
 	void fill_category_combobox(const QList<marvus::EnumItem>& data);
+	void fill_date_edit(const QString& date = "");
+	void fill_value_edit(int value = 0);
+	//
+	marvus::MoneyFlow* get_result();
 
 private:
 	Ui::MoneyFlowDialog *ui;

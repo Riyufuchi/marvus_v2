@@ -44,7 +44,11 @@
       </widget>
      </item>
      <item row="2" column="1">
-      <widget class="QSpinBox" name="money_value_spinBox"/>
+      <widget class="QSpinBox" name="money_value_spinBox">
+       <property name="singleStep">
+        <number>10</number>
+       </property>
+      </widget>
      </item>
      <item row="3" column="0">
       <widget class="QLabel" name="label_4">
@@ -57,12 +61,12 @@
       <widget class="QDateEdit" name="money_flow_dateEdit">
        <property name="dateTime">
         <datetime>
-         <hour>0</hour>
+         <hour>23</hour>
          <minute>0</minute>
          <second>0</second>
-         <year>2000</year>
-         <month>1</month>
-         <day>1</day>
+         <year>1999</year>
+         <month>12</month>
+         <day>31</day>
         </datetime>
        </property>
       </widget>

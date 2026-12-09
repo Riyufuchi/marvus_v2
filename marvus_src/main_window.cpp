@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-15
-// Last edit  : 2026-11-06
+// Last edit  : 2026-12-09
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #include "main_window.h"
@@ -16,6 +16,11 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
 MainWindow::~MainWindow()
 {
 	delete ui;
+}
+
+void MainWindow::refresh_current_tab()
+{
+	model_map[current_tab_view]->refresh();
 }
 
 void MainWindow::on_actionExit_triggered()
@@ -55,6 +60,15 @@ void MainWindow::on_actionImport_triggered()
 	}
 
 	for (const auto& mf : marvus::money_flow_november())
+	{
+		if (!controller.expose_db().insert_money_flow(mf))
+		{
+			QMessageBox::critical(this, mf.get_date(), controller.expose_db().get_last_error());
+			break;
+		}
+	}
+
+	for (const auto& mf : marvus::money_flow_december())
 	{
 		if (!controller.expose_db().insert_money_flow(mf))
 		{
@@ -138,15 +152,31 @@ void MainWindow::on_actionAdd_triggered()
 {
 	if (controller.open_database(this))
 		return;
-	auto a = new MoneyFlowDialog(this);
-	a->fill_entity_combobox(controller.select_enum_item(this, marvus::EnumItemTable::ENTITY));
-	a->fill_category_combobox(controller.select_enum_item(this, marvus::EnumItemTable::CATEGORY));
-	a->exec();
+	MoneyFlowDialog dialog(this);
+	dialog.fill_entity_combobox(controller.select_enum_item(this, marvus::EnumItemTable::ENTITY));
+	dialog.fill_category_combobox(controller.select_enum_item(this, marvus::EnumItemTable::CATEGORY));
+	dialog.fill_date_edit();
+	dialog.fill_value_edit();
+	if (dialog.exec() == QDialog::Accepted)
+	{
+		marvus::MoneyFlow* data = dialog.get_result();
+		if (data)
+		{
+			controller.insert_money_flow(this, *data);
+			refresh_current_tab();
+		}
+	}
 }
 
 
 void MainWindow::on_actionBy_Category_triggered()
 {
 	select_model(TabView::MONTH);
+}
+
+
+void MainWindow::on_actionRefresh_triggered()
+{
+	refresh_current_tab();
 }
 
