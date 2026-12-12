@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-28
-// Last edit  : 2026-12-09
+// Last edit  : 2026-12-12
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #include "controller.h"
@@ -91,9 +91,9 @@ QSqlQueryModel* marvus::Controller::select_money_flows(QObject* parent)
 	return db_connection.get_money_flows(parent);
 }
 
-QSqlQueryModel* marvus::Controller::select_year_overview(QObject* parent)
+QSqlQueryModel* marvus::Controller::select_year(QObject* parent, SummaryYearBy summary_year_by)
 {
-	return db_connection.get_year_overview(parent);
+	return db_connection.get_year(parent, summary_year_by);
 }
 
 marvus::Database& marvus::Controller::expose_db()

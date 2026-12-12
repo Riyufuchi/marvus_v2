@@ -138,6 +138,19 @@ WHERE MONEY_FLOWS.date >= date('now', 'start of month')
 AND MONEY_FLOWS.date < date('now', 'start of month', '+1 month')
 )";
 
+constexpr auto year_summary = R"(
+SELECT
+CATEGORIES.category_name AS "Kategorie",
+printf('%,.2f', SUM(MONEY_FLOWS.amount) / 100.00) AS "Celkem"
+FROM MONEY_FLOWS
+JOIN CATEGORIES
+	ON MONEY_FLOWS.category_id = CATEGORIES.category_id
+WHERE MONEY_FLOWS.date >= date('now', 'start of year')
+AND MONEY_FLOWS.date < date('now', 'start of year', '+1 year')
+GROUP BY CATEGORIES.category_id
+ORDER BY "Kategorie"
+)";
+
 constexpr auto year_overview = R"(
 WITH RECURSIVE Months(month) AS (
 	SELECT 1

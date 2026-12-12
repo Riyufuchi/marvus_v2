@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-28
-// Last edit  : 2026-12-09
+// Last edit  : 2026-12-12
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #ifndef CONTROLLER_H
@@ -44,7 +44,7 @@ public:
 	QSqlQueryModel* select_entities(QObject* parent);
 	QSqlQueryModel* select_categories(QObject* parent);
 	QSqlQueryModel* select_money_flows(QObject* parent);
-	QSqlQueryModel* select_year_overview(QObject* parent);
+	QSqlQueryModel*select_year(QObject* parent, SummaryYearBy summary_year_by);
 	Database& expose_db();
 };
 

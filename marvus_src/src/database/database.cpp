@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-28
-// Last edit  : 2026-11-06
+// Last edit  : 2026-12-12
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #include "database.h"
@@ -97,7 +97,7 @@ const QString& marvus::Database::get_last_error() const
 	return m_last_error;
 }
 
-QSqlQueryModel* marvus::Database::select(QObject* parent, const QString& select_sql)
+QSqlQueryModel* marvus::Database::run_select_sql(QObject* parent, const QString& select_sql)
 {
 	QSqlQueryModel* model = new QSqlQueryModel(parent);
 
@@ -144,8 +144,8 @@ QSqlQueryModel* marvus::Database::get_month_expenses(QObject* parent, GroupMonth
 {
 	switch(groupMonthBy)
 	{
-	case marvus::GroupMonthBy::CATEGORY: return select(parent, marvus_sql::select_current_month_expenses_10); break;
-	case marvus::GroupMonthBy::ENTITY: return select(parent, marvus_sql::select_current_month_expenses_by_entity_10); break;
+	case marvus::GroupMonthBy::CATEGORY: return run_select_sql(parent, marvus_sql::select_current_month_expenses_10); break;
+	case marvus::GroupMonthBy::ENTITY: return run_select_sql(parent, marvus_sql::select_current_month_expenses_by_entity_10); break;
 	}
 }
 
@@ -153,29 +153,33 @@ QSqlQueryModel* marvus::Database::get_current_month_expenses(QObject* parent, Gr
 {
 	switch(groupMonthBy)
 	{
-	case marvus::GroupMonthBy::CATEGORY: return select(parent, marvus_sql::select_current_month_expenses); break;
-	case marvus::GroupMonthBy::ENTITY: return select(parent, marvus_sql::select_current_month_expenses_by_entity); break;
+	case marvus::GroupMonthBy::CATEGORY: return run_select_sql(parent, marvus_sql::select_current_month_expenses); break;
+	case marvus::GroupMonthBy::ENTITY: return run_select_sql(parent, marvus_sql::select_current_month_expenses_by_entity); break;
 	}
 }
 
 QSqlQueryModel* marvus::Database::get_entities(QObject* parent)
 {
-	return select(parent, marvus_sql::select_all_entities);
+	return run_select_sql(parent, marvus_sql::select_all_entities);
 }
 
 QSqlQueryModel* marvus::Database::get_categories(QObject* parent)
 {
-	return select(parent, marvus_sql::select_all_categories);
+	return run_select_sql(parent, marvus_sql::select_all_categories);
 }
 
 QSqlQueryModel* marvus::Database::get_money_flows(QObject* parent)
 {
-	return select(parent, marvus_sql::select_all_money_flows);
+	return run_select_sql(parent, marvus_sql::select_all_money_flows);
 }
 
-QSqlQueryModel* marvus::Database::get_year_overview(QObject* parent)
+QSqlQueryModel* marvus::Database::get_year(QObject* parent, SummaryYearBy summary_year_by)
 {
-	return select(parent, marvus_sql::year_overview);
+	switch (summary_year_by)
+	{
+	case marvus::SummaryYearBy::SUMMARY: return  run_select_sql(parent, marvus_sql::year_summary);
+	case marvus::SummaryYearBy::OVERVIEW: return run_select_sql(parent, marvus_sql::year_overview);
+	}
 }
 
 bool marvus::Database::is_open() const

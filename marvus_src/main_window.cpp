@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-15
-// Last edit  : 2026-12-10
+// Last edit  : 2026-12-12
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #include "main_window.h"
@@ -97,8 +97,9 @@ void  MainWindow::init_models()
 	model_map[TabView::MONTH] = std::unique_ptr<QSqlQueryModel>(controller.select_month(this, marvus::GroupMonthBy::CATEGORY, 10));
 	model_map[TabView::CURRENT_MONTH] = std::unique_ptr<QSqlQueryModel>(controller.select(this, marvus::GroupMonthBy::CATEGORY));
 	model_map[TabView::ALL_LOGS] = std::unique_ptr<QSqlQueryModel>(controller.select_money_flows(this));
-	model_map[TabView::YEAR_OVERVIEW] = std::unique_ptr<QSqlQueryModel>(controller.select_year_overview(this));
+	model_map[TabView::YEAR_OVERVIEW] = std::unique_ptr<QSqlQueryModel>(controller.select_year(this, marvus::SummaryYearBy::OVERVIEW));
 	model_map[TabView::CURRENT_MONTH_BY_ENTITY] = std::unique_ptr<QSqlQueryModel>(controller.select(this, marvus::GroupMonthBy::ENTITY));
+	model_map[TabView::YEAR_SUMMARY] = std::unique_ptr<QSqlQueryModel>(controller.select_year(this, marvus::SummaryYearBy::SUMMARY));
 
 	ui->db_view->setModel(model_map.at(TabView::CURRENT_MONTH).get());
 	ui->db_view->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -175,5 +176,11 @@ void MainWindow::on_actionBy_Category_triggered()
 void MainWindow::on_actionRefresh_triggered()
 {
 	refresh_current_tab();
+}
+
+
+void MainWindow::on_actionYear_summary_triggered()
+{
+	select_model(TabView::YEAR_SUMMARY);
 }
 
