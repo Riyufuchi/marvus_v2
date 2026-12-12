@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-15
-// Last edit  : 2026-12-09
+// Last edit  : 2026-12-10
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #include "main_window.h"
@@ -157,15 +157,12 @@ void MainWindow::on_actionAdd_triggered()
 	dialog.fill_category_combobox(controller.select_enum_item(this, marvus::EnumItemTable::CATEGORY));
 	dialog.fill_date_edit();
 	dialog.fill_value_edit();
-	if (dialog.exec() == QDialog::Accepted)
-	{
-		marvus::MoneyFlow* data = dialog.get_result();
-		if (data)
-		{
-			controller.insert_money_flow(this, *data);
-			refresh_current_tab();
-		}
-	}
+	if (dialog.exec() == QDialog::Rejected)
+		return;
+	marvus::MoneyFlow data;
+	dialog.obtain_result(data);
+	controller.insert_money_flow(this, data);
+	refresh_current_tab();
 }
 
 

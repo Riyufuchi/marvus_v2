@@ -29,7 +29,7 @@ public:
 	void fill_date_edit(const QString& date = "");
 	void fill_value_edit(int value = 0);
 	//
-	marvus::MoneyFlow* get_result();
+	void obtain_result(marvus::MoneyFlow& data);
 
 private:
 	Ui::MoneyFlowDialog *ui;

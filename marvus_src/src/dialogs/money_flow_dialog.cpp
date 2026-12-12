@@ -56,14 +56,10 @@ void MoneyFlowDialog::fill_value_edit(int value)
 	ui->money_value_spinBox->setRange(INT_MIN, INT_MAX);
 }
 
-marvus::MoneyFlow* MoneyFlowDialog::get_result()
+void MoneyFlowDialog::obtain_result(marvus::MoneyFlow& data)
 {
-	marvus::MoneyFlow* a = new marvus::MoneyFlow();
-
-	a->set_entity_id(ui->entity_comboBox->currentData().toInt());
-	a->set_category_id(ui->category_comboBox->currentData().toInt());
-	a->set_value(ui->money_value_spinBox->value());
-	a->set_date(ui->money_flow_dateEdit->date().toString(Qt::ISODate));
-
-	return a;
+	data.set_entity_id(ui->entity_comboBox->currentData().toInt());
+	data.set_category_id(ui->category_comboBox->currentData().toInt());
+	data.set_value(ui->money_value_spinBox->value());
+	data.set_date(ui->money_flow_dateEdit->date().toString(Qt::ISODate));
 }

@@ -127,13 +127,15 @@ constexpr auto select_all_money_flows = R"(
 SELECT
 ENTITIES.entity_name AS "Entity",
 CATEGORIES.category_name AS "Kategorie",
-MONEY_FLOWS.amount / 100.00 AS "Částka",
+printf('%,.2f', MONEY_FLOWS.amount / 100.0) AS "Částka",
 MONEY_FLOWS.date AS "Datum"
 FROM MONEY_FLOWS
 JOIN CATEGORIES
 	ON MONEY_FLOWS.category_id = CATEGORIES.category_id
 JOIN ENTITIES
 	ON MONEY_FLOWS.entity_id = ENTITIES.entity_id
+WHERE MONEY_FLOWS.date >= date('now', 'start of month')
+AND MONEY_FLOWS.date < date('now', 'start of month', '+1 month')
 )";
 
 constexpr auto year_overview = R"(
