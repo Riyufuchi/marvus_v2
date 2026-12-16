@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-15
-// Last edit  : 2026-12-12
+// Last edit  : 2026-12-16
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #include "main_window.h"
@@ -100,6 +100,7 @@ void  MainWindow::init_models()
 	model_map[TabView::YEAR_OVERVIEW] = std::unique_ptr<QSqlQueryModel>(controller.select_year(this, marvus::SummaryYearBy::OVERVIEW));
 	model_map[TabView::CURRENT_MONTH_BY_ENTITY] = std::unique_ptr<QSqlQueryModel>(controller.select(this, marvus::GroupMonthBy::ENTITY));
 	model_map[TabView::YEAR_SUMMARY] = std::unique_ptr<QSqlQueryModel>(controller.select_year(this, marvus::SummaryYearBy::SUMMARY));
+	model_map[TabView::YEAR_SUMMARY_BY_ENTITY] = std::unique_ptr<QSqlQueryModel>(controller.select_year(this, marvus::SummaryYearBy::SUMMARY_BY_ENTITY));
 
 	ui->db_view->setModel(model_map.at(TabView::CURRENT_MONTH).get());
 	ui->db_view->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -178,9 +179,32 @@ void MainWindow::on_actionRefresh_triggered()
 	refresh_current_tab();
 }
 
+void MainWindow::on_actionBy_Entity_2_triggered()
+{
+	select_model(TabView::YEAR_SUMMARY_BY_ENTITY);
+}
 
-void MainWindow::on_actionYear_summary_triggered()
+void MainWindow::on_actionBy_Category_2_triggered()
 {
 	select_model(TabView::YEAR_SUMMARY);
+}
+
+
+void MainWindow::on_actionExport_triggered()
+{
+	QString folder = "output_data/backup";
+	QDir dir;
+	if (!dir.mkpath(folder))
+	{
+		QMessageBox::critical(this, tr("Chyba IO"), tr("Nepodařilo se vytvořit složky."));
+		return;
+	}
+	if (marvus::export_csv(QDir(folder).filePath("entities.csv") , controller.select_enum_item(this, marvus::EnumItemTable::ENTITY)))
+	{
+		QMessageBox::critical(this, tr("Chyba IO"), tr("Nepodařilo se vytvořit entities.csv."));
+		return;
+	}
+	marvus::export_csv(QDir(folder).filePath("categories.csv"), controller.select_enum_item(this, marvus::EnumItemTable::CATEGORY));
+	marvus::export_csv(QDir(folder).filePath("money_flows.csv"), controller.select_mf(this));
 }
 

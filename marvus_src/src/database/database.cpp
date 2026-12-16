@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-28
-// Last edit  : 2026-12-12
+// Last edit  : 2026-12-16
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #include "database.h"
@@ -140,6 +140,34 @@ QList<marvus::EnumItem> marvus::Database::get_enum_items(QObject* parent, EnumIt
 	return items;
 }
 
+QList<marvus::MoneyFlow> marvus::Database::get_money_flows(QObject* parent)
+{
+	QList<MoneyFlow> items;
+	QSqlQuery query;
+
+	query.prepare(marvus_sql::select_money_flows);
+
+	if (!query.exec())
+	{
+		m_last_error = query.lastError().text();
+		return items;
+	}
+
+	MoneyFlow mf;
+
+	while (query.next())
+	{
+		mf.set_id(query.value(0).toInt());
+		mf.set_entity_id(query.value(1).toInt());
+		mf.set_category_id(query.value(2).toInt());
+		mf.set_value(query.value(3).toInt());
+		mf.set_date(query.value(4).toString());
+		items.append(mf);
+	}
+
+	return items;
+}
+
 QSqlQueryModel* marvus::Database::get_month_expenses(QObject* parent, GroupMonthBy groupMonthBy, int month_number)
 {
 	switch(groupMonthBy)
@@ -168,9 +196,37 @@ QSqlQueryModel* marvus::Database::get_categories(QObject* parent)
 	return run_select_sql(parent, marvus_sql::select_all_categories);
 }
 
-QSqlQueryModel* marvus::Database::get_money_flows(QObject* parent)
+QSqlQueryModel* marvus::Database::get_money_flows_by_month(QObject* parent, const QDate& date)
 {
-	return run_select_sql(parent, marvus_sql::select_all_money_flows);
+	if (!date.isValid())
+	{
+		return nullptr;
+	}
+
+	QSqlQuery query(database);
+
+	query.prepare(marvus_sql::select_money_flows_by_month);
+
+	query.bindValue(":date", date.toString(Qt::ISODate));
+
+	if (!query.exec())
+	{
+		m_last_error = query.lastError().text();
+		return 0;
+	}
+
+	QSqlQueryModel* model = new QSqlQueryModel(parent);
+
+	model->setQuery(std::move(query));
+
+	if (model->lastError().isValid())
+	{
+		m_last_error = model->lastError().text();
+		delete model;
+		return 0;
+	}
+
+	return model;
 }
 
 QSqlQueryModel* marvus::Database::get_year(QObject* parent, SummaryYearBy summary_year_by)
@@ -179,6 +235,7 @@ QSqlQueryModel* marvus::Database::get_year(QObject* parent, SummaryYearBy summar
 	{
 	case marvus::SummaryYearBy::SUMMARY: return  run_select_sql(parent, marvus_sql::year_summary);
 	case marvus::SummaryYearBy::OVERVIEW: return run_select_sql(parent, marvus_sql::year_overview);
+	case marvus::SummaryYearBy::SUMMARY_BY_ENTITY: return run_select_sql(parent, marvus_sql::year_summary_by_entity);
 	}
 }
 

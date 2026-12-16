@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-28
-// Last edit  : 2026-12-12
+// Last edit  : 2026-12-16
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #ifndef DATABASE_H
@@ -35,7 +35,8 @@ enum class GroupMonthBy
 enum class SummaryYearBy
 {
 	SUMMARY,
-	OVERVIEW
+	OVERVIEW,
+	SUMMARY_BY_ENTITY
 };
 
 class Database
@@ -53,12 +54,13 @@ public:
 	int insert_money_flow(const MoneyFlow& money_flow);
 	//
 	QList<EnumItem> get_enum_items(QObject* parent, EnumItemTable table);
+	QList<MoneyFlow> get_money_flows(QObject* parent);
 	QSqlQueryModel* run_select_sql(QObject* parent, const QString& select_sql);
 	QSqlQueryModel* get_month_expenses(QObject* parent, GroupMonthBy groupMonthBy, int month_number);
 	QSqlQueryModel* get_current_month_expenses(QObject* parent, GroupMonthBy groupMonthBy);
 	QSqlQueryModel* get_entities(QObject* parent);
 	QSqlQueryModel* get_categories(QObject* parent);
-	QSqlQueryModel* get_money_flows(QObject* parent);
+	QSqlQueryModel* get_money_flows_by_month(QObject* parent, const QDate& date);
 	QSqlQueryModel* get_year(QObject* parent, SummaryYearBy summary_year_by);
 	//
 	const QString& get_last_error() const;

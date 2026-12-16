@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-28
-// Last edit  : 2026-12-12
+// Last edit  : 2026-12-16
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #include "controller.h"
@@ -66,6 +66,11 @@ QList<marvus::EnumItem> marvus::Controller::select_enum_item(QObject* parent, En
 	return db_connection.get_enum_items(parent, table);
 }
 
+QList<marvus::MoneyFlow> marvus::Controller::select_mf(QObject* parent)
+{
+	return db_connection.get_money_flows(parent);
+}
+
 QSqlQueryModel* marvus::Controller::select_month(QObject* parent, GroupMonthBy groupMonthBy, int month_num)
 {
 	return db_connection.get_month_expenses(parent, groupMonthBy, month_num);
@@ -88,7 +93,7 @@ QSqlQueryModel* marvus::Controller::select_categories(QObject* parent)
 
 QSqlQueryModel* marvus::Controller::select_money_flows(QObject* parent)
 {
-	return db_connection.get_money_flows(parent);
+	return db_connection.get_money_flows_by_month(parent, QDate(2026, 12, 1));
 }
 
 QSqlQueryModel* marvus::Controller::select_year(QObject* parent, SummaryYearBy summary_year_by)

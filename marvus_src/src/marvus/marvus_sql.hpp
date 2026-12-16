@@ -7,6 +7,8 @@
 #ifndef MARVUS_SQL_HPP
 #define MARVUS_SQL_HPP
 
+#include "sql/sql_money_flow.hpp"
+
 namespace marvus_sql
 {
 
@@ -24,20 +26,6 @@ CREATE TABLE IF NOT EXISTS ENTITIES (
 	)
 )";
 
-constexpr auto create_money_flow_table = R"(
-CREATE TABLE IF NOT EXISTS MONEY_FLOWS
-(
-flow_id INTEGER PRIMARY KEY,
-entity_id INTEGER NOT NULL,
-category_id INTEGER NOT NULL,
-amount INTEGER NOT NULL,
-date date NOT NULL,
-
-FOREIGN KEY (entity_id) REFERENCES ENTITIES(entity_id),
-FOREIGN KEY (category_id) REFERENCES CATEGORIES(category_id)
-)
-)";
-
 constexpr auto insert_entity = R"(
 INSERT INTO ENTITIES (entity_name)
 VALUES (:entity_name)
@@ -46,11 +34,6 @@ VALUES (:entity_name)
 constexpr auto insert_category = R"(
 INSERT INTO CATEGORIES (category_name)
 VALUES (:category_name)
-)";
-
-constexpr auto insert_money_flow = R"(
-INSERT INTO MONEY_FLOWS  (entity_id, category_id, amount, date)
-VALUES (:entity_id, :category_id, :amount, :date)
 )";
 
 constexpr auto select_all_entities = R"(
@@ -123,21 +106,6 @@ GROUP BY ENTITIES.entity_id
 ORDER BY "Entity"
 )";
 
-constexpr auto select_all_money_flows = R"(
-SELECT
-ENTITIES.entity_name AS "Entity",
-CATEGORIES.category_name AS "Kategorie",
-printf('%,.2f', MONEY_FLOWS.amount / 100.0) AS "Částka",
-MONEY_FLOWS.date AS "Datum"
-FROM MONEY_FLOWS
-JOIN CATEGORIES
-	ON MONEY_FLOWS.category_id = CATEGORIES.category_id
-JOIN ENTITIES
-	ON MONEY_FLOWS.entity_id = ENTITIES.entity_id
-WHERE MONEY_FLOWS.date >= date('now', 'start of month')
-AND MONEY_FLOWS.date < date('now', 'start of month', '+1 month')
-)";
-
 constexpr auto year_summary = R"(
 SELECT
 CATEGORIES.category_name AS "Kategorie",
@@ -145,10 +113,19 @@ printf('%,.2f', SUM(MONEY_FLOWS.amount) / 100.00) AS "Celkem"
 FROM MONEY_FLOWS
 JOIN CATEGORIES
 	ON MONEY_FLOWS.category_id = CATEGORIES.category_id
-WHERE MONEY_FLOWS.date >= date('now', 'start of year')
-AND MONEY_FLOWS.date < date('now', 'start of year', '+1 year')
 GROUP BY CATEGORIES.category_id
 ORDER BY "Kategorie"
+)";
+
+constexpr auto year_summary_by_entity = R"(
+SELECT
+ENTITIES.entity_name AS "Entity",
+printf('%,.2f', SUM(MONEY_FLOWS.amount) / 100.00) AS "Celkem"
+FROM MONEY_FLOWS
+JOIN ENTITIES
+	ON MONEY_FLOWS.entity_id = ENTITIES.entity_id
+GROUP BY ENTITIES.entity_id
+ORDER BY "Entity"
 )";
 
 constexpr auto year_overview = R"(

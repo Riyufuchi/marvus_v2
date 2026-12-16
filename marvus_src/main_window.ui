@@ -78,6 +78,7 @@
     <addaction name="actionImport"/>
     <addaction name="separator"/>
     <addaction name="separator"/>
+    <addaction name="actionExport"/>
     <addaction name="actionExit"/>
    </widget>
    <widget class="QMenu" name="menuData">
@@ -119,11 +120,18 @@
      </property>
      <addaction name="actionBy_Category"/>
     </widget>
+    <widget class="QMenu" name="menuYear_summary">
+     <property name="title">
+      <string>Year summary</string>
+     </property>
+     <addaction name="actionBy_Entity_2"/>
+     <addaction name="actionBy_Category_2"/>
+    </widget>
     <addaction name="menuCurrent_month_by_category"/>
     <addaction name="menuMonth"/>
     <addaction name="actionAll_logs"/>
     <addaction name="actionYear_overview"/>
-    <addaction name="actionYear_summary"/>
+    <addaction name="menuYear_summary"/>
    </widget>
    <addaction name="menuFile"/>
    <addaction name="menuData"/>
@@ -217,11 +225,6 @@
     <string>By entity and category</string>
    </property>
   </action>
-  <action name="actionYear_summary">
-   <property name="text">
-    <string>Year summary</string>
-   </property>
-  </action>
   <action name="actionBy_Category">
    <property name="text">
     <string>By category</string>
@@ -230,6 +233,21 @@
   <action name="actionRefresh">
    <property name="text">
     <string>Refresh</string>
+   </property>
+  </action>
+  <action name="actionBy_Entity_2">
+   <property name="text">
+    <string>By entity</string>
+   </property>
+  </action>
+  <action name="actionBy_Category_2">
+   <property name="text">
+    <string>By category</string>
+   </property>
+  </action>
+  <action name="actionExport">
+   <property name="text">
+    <string>Export</string>
    </property>
   </action>
  </widget>

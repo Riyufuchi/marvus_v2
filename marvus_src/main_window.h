@@ -1,7 +1,7 @@
 //==============================================================================
 // Author     : riyufuchi
 // Created on : 2026-04-15
-// Last edit  : 2026-12-12
+// Last edit  : 2026-12-16
 // Copyright  : Copyright (c) 2026, riyufuchi
 //==============================================================================
 #ifndef MAIN_WINDOW_H
@@ -33,7 +33,8 @@ private:
 		CURRENT_MONTH_BY_ENTITY,
 		ALL_LOGS,
 		YEAR_OVERVIEW,
-		YEAR_SUMMARY
+		YEAR_SUMMARY,
+		YEAR_SUMMARY_BY_ENTITY
 	};
 	marvus::Controller controller;
 	TabView current_tab_view;
@@ -68,7 +69,11 @@ private slots:
 
 	void on_actionRefresh_triggered();
 
-	void on_actionYear_summary_triggered();
+	void on_actionBy_Entity_2_triggered();
+
+	void on_actionBy_Category_2_triggered();
+
+	void on_actionExport_triggered();
 
 private:
 	Ui::MainWindow *ui;
